@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
+import { applySilence } from './test-silence.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SHOTS = process.env.PDP_SCREENSHOT_DIR || '';
@@ -54,6 +55,7 @@ const shot = async (name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursi
 
 const touchMode = MODE === 'touch';
 await send('Page.enable'); await send('Runtime.enable');
+await applySilence(send);
 if (touchMode) {
   await send('Emulation.setDeviceMetricsOverride', { width: +(process.env.VW||844), height: +(process.env.VH||390), deviceScaleFactor: 1, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });

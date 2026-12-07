@@ -1,10 +1,10 @@
-# Perfect Day Pong
+# Perfect Day Pong 3D
 
 A first-person 3D Pong roguelike inspired by *Room Ten* (1986), haunted by the BBC's 1997 *Perfect Day* promotional film, and dressed like a Factory Records catalogue.
 
 ## Play Online
 
-- GitHub Pages: `https://martindavies-code.github.io/perfect-day-pong/`
+- GitHub Pages: `https://martindavies-code.github.io/perfect-day-pong-3d/`
 
 ## Run Locally
 

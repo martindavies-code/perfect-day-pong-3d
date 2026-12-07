@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
+import { applySilence } from './test-silence.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SHOTS = process.env.PDP_SCREENSHOT_DIR || '';
@@ -46,6 +47,7 @@ const shotEl = async (name, sel) => { const r = await ev(`(() => { const e = doc
 
 
 await send('Page.enable'); await send('Runtime.enable');
+await applySilence(send);
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: base + '/' }); await sleep(1200);
 const q = (e) => ev(e);
@@ -55,13 +57,13 @@ assert.equal(await q('document.getElementById("title-skin-bbc97").disabled'), tr
 assert.match(await q('document.getElementById("title-skin-bbc97").textContent'), /Beat Lou Reed/);
 assert.equal(await q('!!document.querySelector(".vidiprinter")'), true);
 // Unlock via save, reload
-await q(`localStorage.setItem('pdp_save_v1', JSON.stringify({ stats: { louReedWins: 1 }, settings: {}, upgradeLevels: {}, totalEarned: 0 }))`);
+await q(`localStorage.setItem('pdp3d_save_v1', JSON.stringify({ stats: { louReedWins: 1 }, settings: {}, upgradeLevels: {}, totalEarned: 0 }))`);
 await send('Page.navigate', { url: base + '/' }); await sleep(1200);
 assert.equal(await q('document.body.dataset.skin'), 'bbc88', 'unlocking does not switch the look by itself');
 assert.equal(await q('document.getElementById("title-skin-bbc97").disabled'), false);
 await q('document.getElementById("title-skin-bbc97").click()'); await sleep(400);
 assert.equal(await q('document.body.dataset.skin'), 'bbc97');
-assert.equal(JSON.parse(await q('localStorage.getItem("pdp_save_v1")')).settings.skin, 'bbc97', 'choice persisted');
+assert.equal(JSON.parse(await q('localStorage.getItem("pdp3d_save_v1")')).settings.skin, 'bbc97', 'choice persisted');
 await send('Page.navigate', { url: base + '/' }); await sleep(1200);
 assert.equal(await q('document.body.dataset.skin'), 'bbc97', 'choice survives reload');
 assert.equal(await q('getComputedStyle(document.querySelector(".bbc-blocks i")).transform'), 'none');
@@ -71,7 +73,7 @@ assert.equal(await q('!!document.getElementById("set-skin-bbc88")'), true);
 await q('document.getElementById("set-skin-bbc88").click()'); await sleep(400);
 assert.equal(await q('document.body.dataset.skin'), 'bbc88');
 // A tampered save cannot claim the locked skin
-await q(`localStorage.setItem('pdp_save_v1', JSON.stringify({ stats: { louReedWins: 0 }, settings: { skin: 'bbc97' }, upgradeLevels: {}, totalEarned: 0 }))`);
+await q(`localStorage.setItem('pdp3d_save_v1', JSON.stringify({ stats: { louReedWins: 0 }, settings: { skin: 'bbc97' }, upgradeLevels: {}, totalEarned: 0 }))`);
 await send('Page.navigate', { url: base + '/' }); await sleep(1200);
 assert.equal(await q('document.body.dataset.skin'), 'bbc88', 'locked skin cannot be forced');
 console.log('skins ok');
