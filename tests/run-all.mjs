@@ -31,6 +31,7 @@ const STEPS = [
   ['test-silence-guard.test.mjs', ['tests/test-silence-guard.test.mjs']],
   ['logic.test.js', ['tests/logic.test.js']],
   ['save-isolation.test.mjs', ['tests/save-isolation.test.mjs']],
+  ['renderer-3d.test.mjs', ['tests/renderer-3d.test.mjs']],
   ['winpath.sim.mjs', ['tests/winpath.sim.mjs']],
   ['7-winpath.sim.mjs', ['tests/7-winpath.sim.mjs']],
   ['cloud-safety.test.mjs', ['tests/cloud-safety.test.mjs']],
